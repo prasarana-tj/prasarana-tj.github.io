@@ -23,8 +23,8 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
 <noscript>Aplikasi tidak tampil? <a href="https://script.google.com/macros/s/AKfycbxhFhBD5Vzw2nSMbmBlHm_E5wM-gwm8KR3X-7DTDBz8hknCO_qkr0AUmhtVgJV9rf0suQ/exec">Buka langsung di sini</a>.</noscript>
 <script>
 (() => {
-  // AKTIF false: tombol Google hanya muncul di alamat dengan ?uji=1. Ubah ke true setelah lolos uji.
-  const AKTIF = false, TAMPIL = AKTIF || new URLSearchParams(location.search).get('uji') === '1';
+  // AKTIF true: tombol Google tampil untuk semua. Ubah ke false untuk menyembunyikannya; saat false, tombol hanya muncul di alamat dengan ?uji=1.
+  const AKTIF = true, TAMPIL = AKTIF || new URLSearchParams(location.search).get('uji') === '1';
   const CLIENT_ID = '92574885312-8om5lvid97im3ip74gjp20u74u02rngv.apps.googleusercontent.com'; // sama dengan GOOGLE_CLIENT_ID di Google.gs. Kosong: tombol Google tidak ditampilkan.
   const app = document.getElementById('app'), tempat = document.getElementById('g');
   let jendela = null, asal = '', siap = false;
