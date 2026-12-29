@@ -39,8 +39,8 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   let jendela = null, asal = '', siap = false;
   // Layar tunggu dilepas saat aplikasi pertama kali melapor. Kalau tidak pernah melapor (misalnya Google menampilkan halaman galat),
   // dilepas 3 detik setelah iframe selesai dimuat, dan paling lama 25 detik, supaya apa pun yang tampil di sana tetap terlihat.
-  const tg = document.getElementById('tg'); let lepasT = 0;
-  const lepas = () => { if (tg.className) return; clearTimeout(lepasT); tg.className = 'lepas'; setTimeout(() => { tg.hidden = true; }, 200); };
+  const tg = document.getElementById('tg'), catat = n => { try { performance.mark(n); } catch (e) {} }; let lepasT = 0; // catatan waktu untuk mengukur, tidak dikirim ke mana pun
+  const lepas = () => { if (tg.className) return; clearTimeout(lepasT); catat('tsm-lepas'); tg.className = 'lepas'; setTimeout(() => { tg.hidden = true; }, 200); };
   app.addEventListener('load', () => { lepasT = setTimeout(lepas, 3000); }); setTimeout(lepas, 25000);
   setTimeout(() => { if (!tg.className) document.getElementById('tgp').innerHTML = 'Masih memuat, sambungan ke Google sedang lambat. <a href="' + app.src + '">Buka langsung</a>'; }, 10000);
   // Hanya percaya pesan dari dalam iframe aplikasi, dari alamat halaman Apps Script.
@@ -63,7 +63,7 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     if (d.jenis === 'mintaSesi') kirim({ jenis: 'sesi', t: simpanan.get() });
     else if (d.jenis === 'simpan') simpanan.set(String(d.t || ''));
     else if (d.jenis === 'hapus') { simpanan.set(''); masuk.set(false); }
-    else if (d.jenis === 'layar') { masuk.set(!d.masuk); if (d.masuk) muatGoogle(); if (siap) kirim({ jenis: 'googleSiap' }); }
+    else if (d.jenis === 'layar') { catat('tsm-siap'); masuk.set(!d.masuk); if (d.masuk) muatGoogle(); if (siap) kirim({ jenis: 'googleSiap' }); }
     else if (d.jenis === 'posisi') letak(d);
   });
   // Kartu masuk ada di dalam iframe aplikasi, jadi tombol resmi Google ditaruh tepat di atas ruang yang disediakan kartu itu.
