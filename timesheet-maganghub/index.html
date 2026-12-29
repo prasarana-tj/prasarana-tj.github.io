@@ -69,8 +69,9 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   // Di jaringan yang lambat membuka sambungan ke Google (terukur sekitar 4 detik per alamat), dua alamat yang dipakai aplikasi disambung
   // bersamaan, bukan bergantian. Alamat kedua diingat dari kunjungan sebelumnya. Harus lewat iframe: sambungan dari halaman ini tidak dipakai iframe.
   try {
-    const u = localStorage.getItem('tsm-asal') || '';
-    if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(u)) { const f = document.createElement('iframe'); f.hidden = true; f.setAttribute('sandbox', ''); f.setAttribute('aria-hidden', 'true'); f.src = u + '/generate_204'; document.body.append(f); setTimeout(() => f.remove(), 15000); }
+    const u = localStorage.getItem('tsm-asal') || '', sambung = x => { const f = document.createElement('iframe'); f.hidden = true; f.setAttribute('sandbox', ''); f.setAttribute('aria-hidden', 'true'); f.src = x + '/generate_204'; document.body.append(f); setTimeout(() => f.remove(), 15000); };
+    if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(u)) sambung(u);
+    if (CLIENT_ID && TAMPIL && !masuk.ya()) sambung('https://accounts.google.com'); // untuk tombol Google di kartu masuk
   } catch (e) {}
   // Kartu masuk ada di dalam iframe aplikasi, jadi tombol resmi Google ditaruh tepat di atas ruang yang disediakan kartu itu.
   // Letaknya dilaporkan aplikasi. Kalau laporannya tidak ada atau tidak masuk akal, tombolnya tidak ditampilkan.
