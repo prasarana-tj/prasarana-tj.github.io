@@ -74,7 +74,7 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     if (d.jenis === 'mintaSesi') kirim({ jenis: 'sesi', t: simpanan.get() });
     else if (d.jenis === 'simpan') simpanan.set(String(d.t || ''));
     else if (d.jenis === 'hapus') { simpanan.set(''); masuk.set(false); }
-    else if (d.jenis === 'layar') { catat('tsm-siap'); masuk.set(!d.masuk); if (d.masuk) muatGoogle(); if (siap) kirim({ jenis: 'googleSiap' }); msKartu = d.kartu === true; if (msKartu) kirim({ jenis: msTampil() ? 'microsoftSiap' : 'microsoftMati' }); msAntar(); }
+    else if (d.jenis === 'layar') { catat('tsm-siap'); masuk.set(!d.masuk); if (d.masuk) muatGoogle(); if (siap) kirim({ jenis: 'googleSiap' }); msKartu = d.kartu === true; if (msKartu) kirim({ jenis: msTampil() ? 'microsoftSiap' : 'microsoftMati' }); const p = ambilPortal(); tiketPortal = tiketPortal || (p && p.p) || ''; if (tiketPortal && msKartu) { kirim({ jenis: 'portal', p: tiketPortal }); tiketPortal = ''; } else if (p && p.h && msKartu && !msHasil) keMicrosoft(false, p.h); else msAntar(); }
     else if (d.jenis === 'keMicrosoft') { if (msTampil()) keMicrosoft(); }
     else if (d.jenis === 'posisi') letak(d);
   });
@@ -92,15 +92,19 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), acak = n => b64(crypto.getRandomValues(new Uint8Array(n)));
   const sha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
   let uji = new URLSearchParams(location.search).get('uji') === '1';
-  let msHasil = null, msKartu = false; // msHasil: janji berisi hasil dari Microsoft, bila halaman ini dibuka sepulang dari sana
+  // Sekali login dari portal: portal satu alamat dengan halaman ini, jadi ia cukup menaruh penanda { h: alamat login, x: batas waktu }.
+  // Untuk login portal lewat kode email penandanya { p: tiket sekali pakai, x }, yang ditukar server timesheet langsung ke script portal.
+  // Penanda { h } bukan bukti login. Halaman ini tetap meminta token sendiri ke Microsoft tanpa layar (prompt=none), dan server tetap memeriksa daftar pembimbing.
+  const ambilPortal = () => { try { const p = JSON.parse(localStorage.getItem('tsm-portal') || 'null'); localStorage.removeItem('tsm-portal'); return MS_AKTIF && p && p.x > Date.now() && p.x < Date.now() + 6e5 && (/^[0-9a-f]{64}$/.test(p.p || '') || (typeof p.h === 'string' && p.h && p.h.length < 200)) ? p : null; } catch (e) { return null; } };
+  let tiketPortal = '', msHasil = null, msKartu = false; // msHasil: janji berisi hasil dari Microsoft, bila halaman ini dibuka sepulang dari sana
   const msTampil = () => MS_AKTIF || uji;
   // Di layar lebar Microsoft dibuka di jendela kecil, jadi timesheet tidak perlu dimuat ulang sepulangnya. Di HP, atau bila jendelanya diblokir, halaman ini yang pindah.
   let msBc = null;
-  async function keMicrosoft(kecil = !!window.BroadcastChannel && matchMedia('(min-width: 761px) and (pointer: fine)').matches) {
+  async function keMicrosoft(kecil = !!window.BroadcastChannel && matchMedia('(min-width: 761px) and (pointer: fine)').matches, akun = '') {
     try {
-      const v = acak(48), s = (kecil ? 'j.' : '') + acak(24), n = acak(48), ms = { v, s, n, uji, x: Date.now() + 9e5 };
+      const v = acak(48), s = (kecil ? 'j.' : '') + acak(24), n = acak(48), ms = { v, s, n, uji, diam: !!akun, x: Date.now() + 9e5 };
       sessionStorage.setItem('tsm-ms', JSON.stringify(ms));
-      const alamat = (MS.alamat + 'authorize?' + new URLSearchParams({ client_id: MS.klien, response_type: 'code', response_mode: 'fragment', redirect_uri: MS.balik, scope: 'openid profile', prompt: 'select_account', state: s, nonce: hex(await sha(n)), code_challenge: b64(await sha(v)), code_challenge_method: 'S256' }));
+      const alamat = (MS.alamat + 'authorize?' + new URLSearchParams({ client_id: MS.klien, response_type: 'code', response_mode: 'fragment', redirect_uri: MS.balik, scope: 'openid profile', ...(akun ? { prompt: 'none', login_hint: akun } : { prompt: 'select_account' }), state: s, nonce: hex(await sha(n)), code_challenge: b64(await sha(v)), code_challenge_method: 'S256' }));
       if (!kecil) { location.assign(alamat); return; }
       if (msBc) msBc.close();
       const bc = msBc = new BroadcastChannel('tsm-ms');
@@ -127,7 +131,7 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
       let ms = null; try { ms = JSON.parse(sessionStorage.getItem('tsm-ms') || 'null'); sessionStorage.removeItem('tsm-ms'); } catch (e) {}
       uji = uji || !!(ms && ms.uji); // alamat kembali dari Microsoft tidak membawa ?uji=1
       history.replaceState(null, '', location.pathname + (uji ? '?uji=1' : '')); // kode tidak tertinggal di alamat atau riwayat
-      msHasil = dariMicrosoft(q, ms);
+      if (!(ms && ms.diam && q.get('error'))) msHasil = dariMicrosoft(q, ms); // login diam-diam yang ditolak: tampilkan halaman masuk biasa, tanpa pesan galat
     }
   }
   // Kartu masuk ada di dalam iframe aplikasi, jadi tombol resmi Google ditaruh tepat di atas ruang yang disediakan kartu itu.
@@ -141,7 +145,11 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     if (l !== lebar) { lebar = l; tempat.replaceChildren(); google.accounts.id.renderButton(tempat, { type: 'standard', theme: 'filled_blue', size: 'large', text: 'continue_with', logo_alignment: 'center', locale: 'id', width: l }); }
     tempat.style.left = x + (w - l) / 2 + 'px'; tempat.style.top = y + dy + (h - 40) / 2 + 'px'; tempat.style.width = l + 'px'; tempat.hidden = false;
   };
-  if (!masuk.ya()) { tg.classList.add('m'); muatGoogle(); }
+  // Belum masuk di timesheet: langsung ke Microsoft tanpa menunggu aplikasi. Kalau terakhir kali sudah masuk, aplikasi dibuka dulu (lihat pesan 'layar').
+  const portal = masuk.ya() || msHasil ? null : ambilPortal();
+  if (portal && portal.p) tiketPortal = portal.p;
+  if (portal && !portal.p) { tg.classList.add('m'); keMicrosoft(false, portal.h); }
+  else if (!masuk.ya()) { tg.classList.add('m'); muatGoogle(); }
   }
 })();
 </script>
