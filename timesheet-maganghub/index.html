@@ -76,7 +76,7 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   /* ---- Microsoft 365, khusus pembimbing ----
    * Tidak ada yang dimuat dari Microsoft sampai tombolnya ditekan: halaman pindah ke Microsoft, lalu kembali ke sini membawa kode sekali
    * pakai (OpenID Connect, kode + PKCE). Kode ditukar token identitas, diteruskan ke aplikasi, dan diperiksa di server. Token tidak disimpan. */
-  const MS_AKTIF = false; // true: tombol tampil untuk semua. false: hanya di alamat dengan ?uji=1.
+  const MS_AKTIF = true; // true: tombol tampil untuk semua. false: hanya di alamat dengan ?uji=1.
   const MS = { klien: '46554f19-3e8c-4ef3-b565-fbf5b8ba8f8d', alamat: 'https://login.microsoftonline.com/7b9e7be0-e1aa-4614-834b-5a4fdcfafa12/oauth2/v2.0/', balik: location.origin + '/timesheet-maganghub/' };
   const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), acak = n => b64(crypto.getRandomValues(new Uint8Array(n)));
   const sha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
