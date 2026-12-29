@@ -15,11 +15,11 @@ iframe#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;
 #gw{position:fixed;inset:0;overflow:hidden;pointer-events:none}#g{position:absolute;pointer-events:auto}#g[hidden]{display:none}
 /* Layar tunggu: meniru kepala aplikasi supaya halaman langsung tampil selama Google memuat aplikasinya. Dilepas begitu aplikasi melapor (lihat script). */
 #tg{position:fixed;inset:0;overflow:hidden;background:#F4F6FA;color:#0B1B3A;font:17px/1.5 "PT Sans",Arial,sans-serif;transition:opacity .15s}#tg.lepas{opacity:0;pointer-events:none}#tg[hidden]{display:none}#tg *{box-sizing:border-box}
-#tg .top{background:#0B1B3A;color:#fff}#tg .in{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 14px;display:flex;justify-content:space-between;gap:16px;align-items:center}#tg b{display:block;font-size:22px;line-height:1.15}#tg .in span{font-size:15px;color:#9FC3EA}#tg img{height:54px;width:auto;flex:none}
+#tg.m{background:#12284F;color:#fff}#tg.m .k{background:#1F3D70}#tg.m .k.a,#tg.m .k.z{display:none}#tg.m .k{width:min(452px,100%);height:380px;margin:clamp(20px,6vh,60px) 60px 0 auto;border-radius:14px;justify-self:end}#tg.m p{position:absolute}#tg.m a{color:#CDE6FD}#tg .top{background:#0B1B3A;color:#fff}#tg .in{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 14px;display:flex;justify-content:space-between;gap:16px;align-items:center}#tg b{display:block;font-size:22px;line-height:1.15}#tg .in span{font-size:15px;color:#9FC3EA}#tg img{height:54px;width:auto;flex:none}
 #tg .koridor{display:flex;height:6px}#tg .koridor i{flex:1}#tg .isi{max-width:1240px;margin:0 auto;padding:30px max(4vw,16px);display:grid;gap:16px}#tg p{margin:0;min-height:26px}#tg .k{border-radius:12px;background:#D9E0EA;height:90px;animation:tg 1.2s infinite alternate}#tg .k.a{height:150px}#tg .k.z{height:240px}#tg a{color:#234E9B}
 @keyframes tg{to{opacity:.45}}@media(prefers-reduced-motion:reduce){#tg .k{animation:none}}
 @media(prefers-color-scheme:dark){#tg{background:#0E1524;color:#F1F4FA}#tg .k{background:#2E3C5A}#tg a{color:#9FC3EA}}
-@media(max-width:600px){#tg img{height:44px}#tg b{font-size:19px}#tg .in span{font-size:14px;display:block;line-height:1.3}#tg .in{align-items:start}}
+@media(max-width:760px){#tg.m .k{margin:90px 0 0}}@media(max-width:600px){#tg img{height:44px}#tg b{font-size:19px}#tg .in span{font-size:14px;display:block;line-height:1.3}#tg .in{align-items:start}}
 noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px system-ui,sans-serif;padding:8px;background:#06367C;color:#fff}
 .alt a{color:#CDE6FD}
 </style>
@@ -40,9 +40,9 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   // Layar tunggu dilepas saat aplikasi pertama kali melapor. Kalau tidak pernah melapor (misalnya Google menampilkan halaman galat),
   // dilepas 3 detik setelah iframe selesai dimuat, dan paling lama 25 detik, supaya apa pun yang tampil di sana tetap terlihat.
   const tg = document.getElementById('tg'), catat = n => { try { performance.mark(n); } catch (e) {} }; let lepasT = 0; // catatan waktu untuk mengukur, tidak dikirim ke mana pun
-  const lepas = () => { if (tg.className) return; clearTimeout(lepasT); catat('tsm-lepas'); tg.className = 'lepas'; setTimeout(() => { tg.hidden = true; }, 200); };
+  const lepas = () => { if (tg.classList.contains('lepas')) return; clearTimeout(lepasT); catat('tsm-lepas'); tg.classList.add('lepas'); setTimeout(() => { tg.hidden = true; }, 200); };
   app.addEventListener('load', () => { lepasT = setTimeout(lepas, 3000); }); setTimeout(lepas, 25000);
-  setTimeout(() => { if (!tg.className) document.getElementById('tgp').innerHTML = 'Masih memuat, sambungan ke Google sedang lambat. <a href="' + app.src + '">Buka langsung</a>'; }, 10000);
+  setTimeout(() => { if (!tg.classList.contains('lepas')) document.getElementById('tgp').innerHTML = 'Masih memuat, sambungan ke Google sedang lambat. <a href="' + app.src + '">Buka langsung</a>'; }, 10000);
   // Hanya percaya pesan dari dalam iframe aplikasi, dari alamat halaman Apps Script.
   const dariApp = ev => { if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(ev.origin)) return false;
     let w = ev.source; for (let i = 0; w && i < 6; i++) { if (w === app.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; };
@@ -63,7 +63,8 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     if (d.jenis === 'mintaSesi') kirim({ jenis: 'sesi', t: simpanan.get() });
     else if (d.jenis === 'simpan') simpanan.set(String(d.t || ''));
     else if (d.jenis === 'hapus') { simpanan.set(''); masuk.set(false); }
-    else if (d.jenis === 'layar') { catat('tsm-siap'); masuk.set(!d.masuk); if (d.masuk) muatGoogle(); if (siap) kirim({ jenis: 'googleSiap' }); }
+    else if (d.jenis === 'layar') { catat('tsm-siap'); masuk.set(!d.masuk); if (d.masuk) muatGoogle(); if (siap) kirim({ jenis: 'googleSiap' }); msKartu = d.kartu === true; if (msKartu) kirim({ jenis: msTampil() ? 'microsoftSiap' : 'microsoftMati' }); msAntar(); }
+    else if (d.jenis === 'keMicrosoft') { if (msTampil()) keMicrosoft(); }
     else if (d.jenis === 'posisi') letak(d);
   });
   // Di jaringan yang lambat membuka sambungan ke Google (terukur sekitar 4 detik per alamat), dua alamat yang dipakai aplikasi disambung
@@ -72,6 +73,42 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     const u = localStorage.getItem('tsm-asal') || '';
     if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(u)) { const f = document.createElement('iframe'); f.hidden = true; f.setAttribute('sandbox', ''); f.setAttribute('aria-hidden', 'true'); f.src = u + '/generate_204'; document.body.append(f); setTimeout(() => f.remove(), 15000); }
   } catch (e) {}
+  /* ---- Microsoft 365, khusus pembimbing ----
+   * Tidak ada yang dimuat dari Microsoft sampai tombolnya ditekan: halaman pindah ke Microsoft, lalu kembali ke sini membawa kode sekali
+   * pakai (OpenID Connect, kode + PKCE). Kode ditukar token identitas, diteruskan ke aplikasi, dan diperiksa di server. Token tidak disimpan. */
+  const MS_AKTIF = false; // true: tombol tampil untuk semua. false: hanya di alamat dengan ?uji=1.
+  const MS = { klien: '46554f19-3e8c-4ef3-b565-fbf5b8ba8f8d', alamat: 'https://login.microsoftonline.com/7b9e7be0-e1aa-4614-834b-5a4fdcfafa12/oauth2/v2.0/', balik: location.origin + '/timesheet-maganghub/' };
+  const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), acak = n => b64(crypto.getRandomValues(new Uint8Array(n)));
+  const sha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  let uji = new URLSearchParams(location.search).get('uji') === '1';
+  let msHasil = null, msKartu = false; // msHasil: janji berisi hasil dari Microsoft, bila halaman ini dibuka sepulang dari sana
+  const msTampil = () => MS_AKTIF || uji;
+  async function keMicrosoft() {
+    try {
+      const v = acak(48), s = acak(24), n = acak(48);
+      sessionStorage.setItem('tsm-ms', JSON.stringify({ v, s, n, uji, x: Date.now() + 9e5 }));
+      location.assign(MS.alamat + 'authorize?' + new URLSearchParams({ client_id: MS.klien, response_type: 'code', response_mode: 'fragment', redirect_uri: MS.balik, scope: 'openid profile', prompt: 'select_account', state: s, nonce: hex(await sha(n)), code_challenge: b64(await sha(v)), code_challenge_method: 'S256' }));
+    } catch (e) { kirim({ jenis: 'microsoft', gagal: 'browser' }); }
+  }
+  async function dariMicrosoft(q, ms) {
+    const nomor = ((q.get('error_description') || '').match(/AADSTS\d{4,7}/) || [''])[0];
+    if (!ms || !(ms.x > Date.now()) || q.get('state') !== ms.s) return { gagal: 'habis' };
+    if (q.get('error')) return { gagal: /AADSTS(65001|90094|90095|900941|50105|65005)$/.test(nomor) ? 'izin' : q.get('error') === 'access_denied' ? 'batal' : 'lain', nomor };
+    try {
+      const r = await fetch(MS.alamat + 'token', { method: 'POST', body: new URLSearchParams({ client_id: MS.klien, grant_type: 'authorization_code', code: q.get('code') || '', redirect_uri: MS.balik, code_verifier: ms.v, scope: 'openid profile' }) }), j = await r.json();
+      return j.id_token ? { token: j.id_token, n: ms.n } : { gagal: 'lain', nomor: (String(j.error_description || '').match(/AADSTS\d{4,7}/) || [''])[0] };
+    } catch (e) { return { gagal: 'jaringan' }; }
+  }
+  const msAntar = () => { if (!msHasil || !msKartu) return; const h = msHasil; msHasil = null; kirim({ jenis: 'microsoftProses' }); h.then(o => kirim({ jenis: 'microsoft', ...o })); };
+  {
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (q.get('state') && (q.get('code') || q.get('error'))) {
+      let ms = null; try { ms = JSON.parse(sessionStorage.getItem('tsm-ms') || 'null'); sessionStorage.removeItem('tsm-ms'); } catch (e) {}
+      uji = uji || !!(ms && ms.uji); // alamat kembali dari Microsoft tidak membawa ?uji=1
+      history.replaceState(null, '', location.pathname + (uji ? '?uji=1' : '')); // kode tidak tertinggal di alamat atau riwayat
+      msHasil = dariMicrosoft(q, ms);
+    }
+  }
   // Kartu masuk ada di dalam iframe aplikasi, jadi tombol resmi Google ditaruh tepat di atas ruang yang disediakan kartu itu.
   // Letaknya dilaporkan aplikasi. Kalau laporannya tidak ada atau tidak masuk akal, tombolnya tidak ditampilkan.
   let lebar = 0;
@@ -80,10 +117,10 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     const ok = siap && [x, y, w, h, vw, vh].every(Number.isFinite) && w >= 200 && w <= 600 && x >= 0 && x + w <= vw + 1 && Math.abs(dx) <= 2 && dy >= -1 && dy <= 90;
     if (!ok) { tempat.hidden = true; return; }
     const l = Math.min(400, Math.floor(w));
-    if (l !== lebar) { lebar = l; tempat.replaceChildren(); google.accounts.id.renderButton(tempat, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', logo_alignment: 'center', locale: 'id', width: l }); }
+    if (l !== lebar) { lebar = l; tempat.replaceChildren(); google.accounts.id.renderButton(tempat, { type: 'standard', theme: 'filled_blue', size: 'large', text: 'continue_with', logo_alignment: 'center', locale: 'id', width: l }); }
     tempat.style.left = x + (w - l) / 2 + 'px'; tempat.style.top = y + dy + (h - 40) / 2 + 'px'; tempat.style.width = l + 'px'; tempat.hidden = false;
   };
-  if (!masuk.ya()) muatGoogle();
+  if (!masuk.ya()) { tg.classList.add('m'); muatGoogle(); }
 })();
 </script>
 </body>
