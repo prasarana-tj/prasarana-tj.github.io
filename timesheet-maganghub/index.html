@@ -35,6 +35,17 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   // AKTIF true: tombol Google tampil untuk semua. Ubah ke false untuk menyembunyikannya; saat false, tombol hanya muncul di alamat dengan ?uji=1.
   const AKTIF = true, TAMPIL = AKTIF || new URLSearchParams(location.search).get('uji') === '1';
   const CLIENT_ID = '92574885312-8om5lvid97im3ip74gjp20u74u02rngv.apps.googleusercontent.com'; // sama dengan GOOGLE_CLIENT_ID di Google.gs. Kosong: tombol Google tidak ditampilkan.
+  // Jendela kecil Microsoft kembali ke halaman ini: cukup serahkan hasilnya ke halaman timesheet yang masih terbuka, lalu tutup.
+  if (/[#&]state=j\./.test(location.hash) && window.BroadcastChannel) {
+    const isi = location.hash.slice(1), bc = new BroadcastChannel('tsm-ms'), a = document.getElementById('app'), alamat = a.src; let diterima = false;
+    a.removeAttribute('src'); document.getElementById('tgp').textContent = 'Menyelesaikan masuk…';
+    bc.onmessage = ev => { if (diterima || ev.data !== 'terima=1&state=' + new URLSearchParams(isi).get('state')) return; diterima = true; try { sessionStorage.removeItem('tsm-ms'); } catch (e) {} history.replaceState(null, '', location.pathname); document.getElementById('tgp').textContent = 'Sudah masuk. Jendela ini bisa ditutup.'; window.close(); };
+    bc.postMessage(isi);
+    setTimeout(() => { bc.close(); if (!diterima) { a.src = alamat; mulai(); } }, 1500); // halaman asalnya sudah tidak ada: lanjutkan di jendela ini
+    return;
+  }
+  mulai();
+  function mulai() {
   const app = document.getElementById('app'), tempat = document.getElementById('g');
   let jendela = null, asal = '', siap = false;
   // Layar tunggu dilepas saat aplikasi pertama kali melapor. Kalau tidak pernah melapor (misalnya Google menampilkan halaman galat),
@@ -83,11 +94,21 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   let uji = new URLSearchParams(location.search).get('uji') === '1';
   let msHasil = null, msKartu = false; // msHasil: janji berisi hasil dari Microsoft, bila halaman ini dibuka sepulang dari sana
   const msTampil = () => MS_AKTIF || uji;
-  async function keMicrosoft() {
+  // Di layar lebar Microsoft dibuka di jendela kecil, jadi timesheet tidak perlu dimuat ulang sepulangnya. Di HP, atau bila jendelanya diblokir, halaman ini yang pindah.
+  let msBc = null;
+  async function keMicrosoft(kecil = !!window.BroadcastChannel && matchMedia('(min-width: 761px) and (pointer: fine)').matches) {
     try {
-      const v = acak(48), s = acak(24), n = acak(48);
-      sessionStorage.setItem('tsm-ms', JSON.stringify({ v, s, n, uji, x: Date.now() + 9e5 }));
-      location.assign(MS.alamat + 'authorize?' + new URLSearchParams({ client_id: MS.klien, response_type: 'code', response_mode: 'fragment', redirect_uri: MS.balik, scope: 'openid profile', prompt: 'select_account', state: s, nonce: hex(await sha(n)), code_challenge: b64(await sha(v)), code_challenge_method: 'S256' }));
+      const v = acak(48), s = (kecil ? 'j.' : '') + acak(24), n = acak(48), ms = { v, s, n, uji, x: Date.now() + 9e5 };
+      sessionStorage.setItem('tsm-ms', JSON.stringify(ms));
+      const alamat = (MS.alamat + 'authorize?' + new URLSearchParams({ client_id: MS.klien, response_type: 'code', response_mode: 'fragment', redirect_uri: MS.balik, scope: 'openid profile', prompt: 'select_account', state: s, nonce: hex(await sha(n)), code_challenge: b64(await sha(v)), code_challenge_method: 'S256' }));
+      if (!kecil) { location.assign(alamat); return; }
+      if (msBc) msBc.close();
+      const bc = msBc = new BroadcastChannel('tsm-ms');
+      bc.onmessage = ev => {
+        const q = new URLSearchParams(typeof ev.data === 'string' ? ev.data : ''); if (q.get('state') !== s || q.has('terima')) return;
+        bc.postMessage('terima=1&state=' + s); bc.close(); msBc = null; sessionStorage.removeItem('tsm-ms'); msHasil = dariMicrosoft(q, ms); msAntar();
+      };
+      if (!window.open(alamat, 'tsm-microsoft', 'popup,width=520,height=700,left=' + Math.max(0, Math.round(screenX + (outerWidth - 520) / 2)) + ',top=' + Math.max(0, Math.round(screenY + (outerHeight - 700) / 2)))) { bc.close(); msBc = null; keMicrosoft(false); }
     } catch (e) { kirim({ jenis: 'microsoft', gagal: 'browser' }); }
   }
   async function dariMicrosoft(q, ms) {
@@ -121,6 +142,7 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
     tempat.style.left = x + (w - l) / 2 + 'px'; tempat.style.top = y + dy + (h - 40) / 2 + 'px'; tempat.style.width = l + 'px'; tempat.hidden = false;
   };
   if (!masuk.ya()) { tg.classList.add('m'); muatGoogle(); }
+  }
 })();
 </script>
 </body>
