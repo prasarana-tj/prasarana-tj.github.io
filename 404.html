@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hwp44k5g/FcKCjFbC960QLW80i5N5gO7MRU/vRUrP58='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dI6hggKF/yFRTGGZGUU4bRQcYE87SjHw7cZnOhWBceU='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1B3A">
@@ -20,7 +20,7 @@ main{--kota:clamp(150px,24vh,250px);position:relative;flex:1;display:grid;place-
 .jalan .papan{text-align:center}.jalan h1{font-size:clamp(30px,6vw,42px)}.jalan #isi{color:#C3D3EC}.jalan .nama{margin-inline:auto;background:#0B1B3A;color:#C3D3EC}.jalan .nama b{color:#fff}
 body:not(.jalan) .papan{padding:28px 30px 30px;border-radius:14px;background:light-dark(#fff,#172138);color:light-dark(#0B1B3A,#F1F4FA)}body:not(.jalan) #isi{color:var(--mut)}body:not(.jalan) .nama{background:light-dark(#E9EFF8,#1F2C49);color:var(--mut)}body:not(.jalan) .nama b{color:light-dark(#0B1B3A,#F1F4FA)}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:20px;padding:0 20px;border:0;border-radius:8px;background:var(--act);color:light-dark(#fff,#0B1B3A);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:light-dark(#1B3F80,#B9D4F2)}.btn:disabled{opacity:.7;cursor:default}:focus-visible{outline:3px solid #2A66C8;outline-offset:2px}
-label{display:block;margin:22px 0 6px;font-weight:700}.isian{position:relative}input{width:100%;min-height:52px;padding:0 84px 0 14px;border:1px solid var(--tepi);border-radius:8px;background:light-dark(#fff,#16213A);color:inherit;font:inherit}#lihat{position:absolute;right:4px;top:4px;min-width:72px;height:44px;border:0;border-radius:6px;background:none;color:var(--act);font:inherit;font-size:16px;font-weight:700;cursor:pointer}#lihat:hover{background:light-dark(#E9EFF8,#1F2C49)}#ket{margin-top:6px;color:var(--mut);font-size:16px}.salah input{border:2px solid light-dark(#C1272D,#FF9C98)}.salah #ket{color:light-dark(#A3161B,#FF9C98)}
+.sampai{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700}.sampai svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}label{display:block;margin:22px 0 6px;font-weight:700}.isian{position:relative}input{width:100%;min-height:52px;padding:0 84px 0 14px;border:1px solid var(--tepi);border-radius:8px;background:light-dark(#fff,#16213A);color:inherit;font:inherit}#lihat{position:absolute;right:4px;top:4px;min-width:72px;height:44px;border:0;border-radius:6px;background:none;color:var(--act);font:inherit;font-size:16px;font-weight:700;cursor:pointer}#lihat:hover{background:light-dark(#E9EFF8,#1F2C49)}#ket{margin-top:6px;color:var(--mut);font-size:16px}.salah input{border:2px solid light-dark(#C1272D,#FF9C98)}.salah #ket{color:light-dark(#A3161B,#FF9C98)}
 @media(prefers-reduced-motion:no-preference){.jalan .bus{--j:900px;animation:bus 3.4s linear infinite}@keyframes bus{0%{transform:translateX(calc(-1*var(--j)));animation-timing-function:cubic-bezier(.16,.7,.3,1)}36%,56%{transform:none;animation-timing-function:cubic-bezier(.7,0,.84,.3)}100%{transform:translateX(var(--j))}}}
 @media(max-width:600px){header b{font-size:18px}header img{height:46px}main{--kota:150px;padding-bottom:166px}body:not(.jalan) .papan{padding:22px 20px 24px}.jalan .bus{--j:460px}}</style>
 </head>
@@ -31,7 +31,7 @@ label{display:block;margin:22px 0 6px;font-weight:700}.isian{position:relative}i
 <div class="papan">
 <p class="nama" id="nama" hidden></p>
 <div role="status"><h1 id="judul">Membuka link</h1><p id="isi">Sebentar, Anda sedang diantar ke tujuannya.</p></div>
-<form id="kunci" novalidate hidden><label for="sandi">Kata sandi</label><div class="isian"><input id="sandi" type="password" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="ket"><button type="button" id="lihat" aria-pressed="false" aria-controls="sandi">Lihat</button></div><p id="ket" role="alert">Huruf besar dan kecil dibedakan.</p><button class="btn" id="kirim">Buka link</button></form>
+<p class="sampai" id="sampai" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2"/></svg><span></span></p><form id="kunci" novalidate hidden><label for="sandi">Kata sandi</label><div class="isian"><input id="sandi" type="password" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="ket"><button type="button" id="lihat" aria-pressed="false" aria-controls="sandi">Lihat</button></div><p id="ket" role="alert">Huruf besar dan kecil dibedakan.</p><button class="btn" id="kirim">Buka link</button></form>
 <button class="btn" id="ulang" type="button" hidden>Coba lagi</button><a class="btn" id="portal" href="/portal/" hidden>Ke portal</a>
 <noscript><p>Halaman ini memerlukan JavaScript.</p></noscript>
 </div>
@@ -40,9 +40,11 @@ label{display:block;margin:22px 0 6px;font-weight:700}.isian{position:relative}i
 <script>(() => {
   const $ = id => document.getElementById(id);
   /** Mengisi papan. Tanpa bagian tambahan, papan hanya berisi judul dan penjelasan. */
-  const tulis = (a, b, tampil) => { clearTimeout(jam); document.body.classList.toggle("jalan", tampil === "jalan"); $("judul").textContent = a; $("isi").textContent = b; for (const k of ["kunci", "ulang", "portal"]) $(k).hidden = k !== tampil; };
+  const tulis = (a, b, tampil) => { clearTimeout(jam); document.body.classList.toggle("jalan", tampil === "jalan"); $("judul").textContent = a; $("isi").textContent = b; for (const k of ["kunci", "ulang", "portal"]) $(k).hidden = k !== tampil; $("sampai").hidden = true; };
+  /** Tanggal berhenti, hanya bila link ini punya. */
+  const sampai = (kata, t) => { if (!/^\d{4}-\d\d-\d\d$/.test(t)) return; $("sampai").lastChild.textContent = kata + " " + new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); $("sampai").hidden = false; };
   const KATA = {
-    TIDAK_ADA: ["Link ini tidak ditemukan", "Periksa lagi tulisannya, karena huruf besar dan kecil dibedakan. Kalau masih gagal, tanyakan ke orang yang mengirimnya."], BERAKHIR: ["Link ini sudah tidak berlaku", "Masa berlakunya habis. Minta link baru ke orang yang mengirimnya."],
+    TIDAK_ADA: ["Link ini tidak ditemukan", "Periksa lagi tulisannya, karena huruf besar dan kecil dibedakan. Kalau masih gagal, tanyakan ke orang yang mengirimnya."], BERAKHIR: ["Link ini sudah tidak berlaku", "Minta link baru ke orang yang mengirimnya."],
     MATI: ["Link ini sedang dimatikan", "Hubungi orang yang mengirimnya."], HABIS: ["Link ini sudah tidak berlaku", "Batas jumlah bukanya sudah tercapai. Minta link baru ke orang yang mengirimnya."],
     SANDI_BATAS: ["Terlalu banyak kata sandi yang salah", "Tunggu 10 menit, lalu buka link ini lagi."]
   };
@@ -61,10 +63,10 @@ label{display:block;margin:22px 0 6px;font-weight:700}.isian{position:relative}i
     try {
       const r = await (await fetch("https://script.google.com/macros/s/AKfycbzhdnl6RSgkGXwS9oNb9uo9fLIe9AvlponHQ3v20BLgRaq78-ZpMLN7Dii-JM9StF1QMg/exec", { method: "POST", credentials: "omit", body: JSON.stringify({ buka: nama, os, qr: location.search === "?qr", ...sandi ? { sandi } : {} }) })).json();
       if (r.galat === "SANDI" || r.galat === "SANDI_SALAH") {
-        if (!sandi) tulis("Link ini memakai kata sandi", "Tanyakan kata sandinya ke orang yang mengirim link ini.", "kunci");
+        if (!sandi) tulis("Link ini memakai kata sandi", "Tanyakan kata sandinya ke orang yang mengirim link ini.", "kunci"), sampai("Berlaku sampai", r.sampai);
         periksa(false); ket(sandi ? "Kata sandinya belum cocok. Periksa huruf besar dan kecilnya." : KET, Boolean(sandi)); $("sandi").focus(); $("sandi").select(); return;
       }
-      if (KATA[r.galat]) return tulis(...KATA[r.galat]);
+      if (KATA[r.galat]) { tulis(...KATA[r.galat]); if (r.galat === "BERAKHIR") sampai("Berakhir", r.sampai); return; }
       if (new URL(r.u).protocol !== "https:") throw 0;
       location.replace(r.u);
     } catch { if (sandi) { periksa(false); ket("Belum bisa diperiksa. Periksa koneksi internet, lalu coba lagi.", true); } else tulis("Link belum bisa dibuka", "Periksa koneksi internet, lalu coba lagi.", "ulang"); }
