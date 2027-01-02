@@ -115,7 +115,7 @@ noscript,.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;font:14px
   // Pembimbing menekan Keluar di timesheet: portal di browser ini ikut keluar.
   function keluarPortal() {
     const sesi = kue('portal-sesi'); akunMs = ''; diminta = false; keBeranda = false;
-    ls('tsm-pembimbing', null); ls('tsm-portal', null);
+    ls('tsm-pembimbing', null); ls('tsm-portal', null); ls('portal-izin', null);
     for (const [n, p] of [['portal-sesi', '/'], ['portal-sesi', '/portal/'], ['portal-akun', '/']]) document.cookie = n + '=; path=' + p + '; max-age=0; secure; samesite=strict';
     try { Object.keys(localStorage).filter(k => k.startsWith('msal.')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
     ls('portal-keluar', String(Date.now()));
