@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uylTF1IrG2SIM2gS/nUyHfJ08vdh70lQlpSJsiqyBwc='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Link Prasarana Transjakarta</title>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;background:light-dark(#F4F6FA,#0E1524);color:light-dark(#0B1B3A,#F1F4FA);font:18px/1.5 "PT Sans",Arial,sans-serif}header{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:18px max(20px,6vw);background:#0B1B3A;color:#fff}header b{font-size:20px}header span{color:#9FC3EA;font-size:16px}.garis{height:6px;background:linear-gradient(90deg,#D62126 0 7.143%,#2F489C 0 14.29%,#FDCB1C 0 21.43%,#512C62 0 28.57%,#D46425 0 35.71%,#1BAC47 0 42.86%,#914900 0 50%,#DD3393 0 57.14%,#45A49E 0 64.29%,#9B1F21 0 71.43%,#312F92 0 78.57%,#7ABF7C 0 85.71%,#7A357B 0 92.86%,#F58929 0)}main,.tanpa{max-width:560px;padding:clamp(40px,12vh,120px) max(20px,6vw)}h1{margin:0 0 8px;font-size:clamp(28px,6vw,38px);line-height:1.15;text-wrap:balance}p{margin:0;color:light-dark(#4F5C73,#AEBBD0)}button{min-height:48px;margin-top:22px;padding:0 20px;border:0;border-radius:8px;background:light-dark(#234E9B,#9FC3EA);color:light-dark(#fff,#0B1B3A);font:inherit;font-weight:700;cursor:pointer}:focus-visible{outline:3px solid #2A66C8;outline-offset:2px}[hidden]{display:none!important}label{display:block;margin:22px 0 6px;font-weight:700}input{box-sizing:border-box;width:100%;max-width:340px;min-height:48px;padding:0 12px;border:1px solid light-dark(#6E7F9C,#6B7C9C);border-radius:8px;background:light-dark(#fff,#16213A);color:inherit;font:inherit}form button{display:block;margin-top:14px}</style>
+</head>
+<body>
+<header><b>Pengembangan Prasarana</b><span>Transjakarta</span></header>
+<div class="garis" aria-hidden="true"></div>
+<main><div role="status"><h1 id="judul">Membuka link…</h1><p id="isi">Sebentar, Anda sedang diantar ke tujuannya.</p></div><form id="kunci" hidden><label for="sandi">Kata sandi</label><input id="sandi" type="password" maxlength="60" autocomplete="off"><button>Buka link</button></form><button id="ulang" type="button" hidden>Coba lagi</button></main>
+<noscript><p class="tanpa">Halaman ini memerlukan JavaScript.</p></noscript>
+<script>(() => {
+  const $ = id => document.getElementById(id), tulis = (a, b, ulang) => { $("judul").textContent = a; $("isi").textContent = b; $("ulang").hidden = !ulang; $("kunci").hidden = true; };
+  const KATA = {
+    TIDAK_ADA: ["Link ini tidak ditemukan", "Periksa lagi tulisannya, atau tanyakan ke orang yang mengirimnya."], BERAKHIR: ["Link ini sudah tidak berlaku", "Masa berlakunya habis. Minta link baru ke orang yang mengirimnya."],
+    MATI: ["Link ini sedang dimatikan", "Hubungi orang yang mengirimnya."], HABIS: ["Link ini sudah tidak berlaku", "Batas jumlah bukanya sudah tercapai. Minta link baru ke orang yang mengirimnya."],
+    SANDI_BATAS: ["Terlalu banyak kata sandi yang salah", "Tunggu 10 menit, lalu buka link ini lagi."]
+  };
+  const bagian = location.pathname.split("/").filter(Boolean), a = navigator.userAgent, os = /iPhone|iPad|iPod/.test(a) ? "ios" : /Android/.test(a) ? "android" : "";
+  let nama = "";
+  try { nama = decodeURIComponent(bagian[1] || "").toLowerCase(); } catch {}
+  async function buka(sandi) {
+    if (bagian[0] !== "s") return tulis("Halaman ini tidak ditemukan", "Periksa lagi alamatnya.");
+    if (bagian.length !== 2 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nama)) return tulis(...KATA.TIDAK_ADA);
+    tulis("Membuka link…", "Sebentar, Anda sedang diantar ke tujuannya.");
+    try {
+      const r = await (await fetch("https://script.google.com/macros/s/AKfycbzhdnl6RSgkGXwS9oNb9uo9fLIe9AvlponHQ3v20BLgRaq78-ZpMLN7Dii-JM9StF1QMg/exec", { method: "POST", credentials: "omit", body: JSON.stringify({ buka: nama, os, qr: location.search === "?qr", ...sandi ? { sandi } : {} }) })).json();
+      if (r.galat === "SANDI" || r.galat === "SANDI_SALAH") { tulis("Link ini memakai kata sandi", r.galat === "SANDI" ? "Tanyakan kata sandinya ke orang yang mengirim link ini." : "Kata sandinya belum cocok. Coba lagi."); $("kunci").hidden = false; $("sandi").value = ""; $("sandi").focus(); return; }
+      if (KATA[r.galat]) return tulis(...KATA[r.galat]);
+      if (new URL(r.u).protocol !== "https:") throw 0;
+      location.replace(r.u);
+    } catch { tulis("Link belum bisa dibuka", "Periksa koneksi internet, lalu coba lagi.", true); }
+  }
+  $("ulang").addEventListener("click", () => buka()); $("kunci").addEventListener("submit", e => { e.preventDefault(); if ($("sandi").value) buka($("sandi").value); }); buka();
+})();</script>
+</body>
+</html>
