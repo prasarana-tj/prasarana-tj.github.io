@@ -3,40 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uylTF1IrG2SIM2gS/nUyHfJ08vdh70lQlpSJsiqyBwc='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hwp44k5g/FcKCjFbC960QLW80i5N5gO7MRU/vRUrP58='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1B3A">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23234E9B'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='41.400' cy='41.400' r='8'/%3E%3Ccircle cx='58.600' cy='58.600' r='8'/%3E%3Cpath d='M35.740 35.740 47.060 47.060 11.700 82.420.380 71.100zM64.260 64.260 52.940 52.940 88.300 17.580 99.620 28.900z'/%3E%3C/g%3E%3C/svg%3E">
 <title>Link Prasarana Transjakarta</title>
-<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;background:light-dark(#F4F6FA,#0E1524);color:light-dark(#0B1B3A,#F1F4FA);font:18px/1.5 "PT Sans",Arial,sans-serif}header{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:18px max(20px,6vw);background:#0B1B3A;color:#fff}header b{font-size:20px}header span{color:#9FC3EA;font-size:16px}.garis{height:6px;background:linear-gradient(90deg,#D62126 0 7.143%,#2F489C 0 14.29%,#FDCB1C 0 21.43%,#512C62 0 28.57%,#D46425 0 35.71%,#1BAC47 0 42.86%,#914900 0 50%,#DD3393 0 57.14%,#45A49E 0 64.29%,#9B1F21 0 71.43%,#312F92 0 78.57%,#7ABF7C 0 85.71%,#7A357B 0 92.86%,#F58929 0)}main,.tanpa{max-width:560px;padding:clamp(40px,12vh,120px) max(20px,6vw)}h1{margin:0 0 8px;font-size:clamp(28px,6vw,38px);line-height:1.15;text-wrap:balance}p{margin:0;color:light-dark(#4F5C73,#AEBBD0)}button{min-height:48px;margin-top:22px;padding:0 20px;border:0;border-radius:8px;background:light-dark(#234E9B,#9FC3EA);color:light-dark(#fff,#0B1B3A);font:inherit;font-weight:700;cursor:pointer}:focus-visible{outline:3px solid #2A66C8;outline-offset:2px}[hidden]{display:none!important}label{display:block;margin:22px 0 6px;font-weight:700}input{box-sizing:border-box;width:100%;max-width:340px;min-height:48px;padding:0 12px;border:1px solid light-dark(#6E7F9C,#6B7C9C);border-radius:8px;background:light-dark(#fff,#16213A);color:inherit;font:inherit}form button{display:block;margin-top:14px}</style>
+<style>:root{color-scheme:light dark;--act:light-dark(#234E9B,#9FC3EA);--mut:light-dark(#4F5C73,#AEBBD0);--tepi:light-dark(#6E7F9C,#6B7C9C)}*{box-sizing:border-box}[hidden]{display:none!important}
+body{display:flex;flex-direction:column;margin:0;min-height:100vh;min-height:100dvh;background:#0B1B3A;color:#fff;font:18px/1.5 "PT Sans",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:14px max(4vw,16px)}header b,header span{display:block}header b{font-size:22px;line-height:1.25}header span{color:#9FC3EA;font-size:16px}header img{flex:none;width:auto;height:54px}
+.garis{flex:none;height:6px;background:linear-gradient(90deg,#D62126 0 7.143%,#2F489C 0 14.29%,#FDCB1C 0 21.43%,#512C62 0 28.57%,#D46425 0 35.71%,#1BAC47 0 42.86%,#914900 0 50%,#DD3393 0 57.14%,#45A49E 0 64.29%,#9B1F21 0 71.43%,#312F92 0 78.57%,#7ABF7C 0 85.71%,#7A357B 0 92.86%,#F58929 0)}
+main{--kota:clamp(150px,24vh,250px);position:relative;flex:1;display:grid;place-items:center;overflow:hidden;padding:28px 16px calc(var(--kota) + 24px);background:#12284F}.kota{position:absolute;left:0;bottom:0;width:100%;height:var(--kota)}
+.papan{width:100%;max-width:460px}h1{margin:0 0 8px;font-size:clamp(26px,5vw,32px);line-height:1.15;text-wrap:balance}p{margin:0}.nama{width:fit-content;max-width:100%;margin-bottom:16px;padding:5px 12px;border-radius:8px;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.nama b{font-weight:700}
+.jalan .papan{text-align:center}.jalan h1{font-size:clamp(30px,6vw,42px)}.jalan #isi{color:#C3D3EC}.jalan .nama{margin-inline:auto;background:#0B1B3A;color:#C3D3EC}.jalan .nama b{color:#fff}
+body:not(.jalan) .papan{padding:28px 30px 30px;border-radius:14px;background:light-dark(#fff,#172138);color:light-dark(#0B1B3A,#F1F4FA)}body:not(.jalan) #isi{color:var(--mut)}body:not(.jalan) .nama{background:light-dark(#E9EFF8,#1F2C49);color:var(--mut)}body:not(.jalan) .nama b{color:light-dark(#0B1B3A,#F1F4FA)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:20px;padding:0 20px;border:0;border-radius:8px;background:var(--act);color:light-dark(#fff,#0B1B3A);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:light-dark(#1B3F80,#B9D4F2)}.btn:disabled{opacity:.7;cursor:default}:focus-visible{outline:3px solid #2A66C8;outline-offset:2px}
+label{display:block;margin:22px 0 6px;font-weight:700}.isian{position:relative}input{width:100%;min-height:52px;padding:0 84px 0 14px;border:1px solid var(--tepi);border-radius:8px;background:light-dark(#fff,#16213A);color:inherit;font:inherit}#lihat{position:absolute;right:4px;top:4px;min-width:72px;height:44px;border:0;border-radius:6px;background:none;color:var(--act);font:inherit;font-size:16px;font-weight:700;cursor:pointer}#lihat:hover{background:light-dark(#E9EFF8,#1F2C49)}#ket{margin-top:6px;color:var(--mut);font-size:16px}.salah input{border:2px solid light-dark(#C1272D,#FF9C98)}.salah #ket{color:light-dark(#A3161B,#FF9C98)}
+@media(prefers-reduced-motion:no-preference){.jalan .bus{--j:900px;animation:bus 3.4s linear infinite}@keyframes bus{0%{transform:translateX(calc(-1*var(--j)));animation-timing-function:cubic-bezier(.16,.7,.3,1)}36%,56%{transform:none;animation-timing-function:cubic-bezier(.7,0,.84,.3)}100%{transform:translateX(var(--j))}}}
+@media(max-width:600px){header b{font-size:18px}header img{height:46px}main{--kota:150px;padding-bottom:166px}body:not(.jalan) .papan{padding:22px 20px 24px}.jalan .bus{--j:460px}}</style>
 </head>
-<body>
-<header><b>Pengembangan Prasarana</b><span>Transjakarta</span></header>
+<body class="jalan">
+<header><div><b>Departemen Pengembangan Prasarana</b><span>Link pendek</span></div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALgAAACABAMAAABKNL40AAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAACa5JREFUeNrtWmtsHNUVvrOzXr/yYwoEQ+NIa6MAanG0qUkUEnAWaCgS2N6UkKigxksETYRovLQkJbTKOm1DTEVJgtSqtCF2WtqgFrCtqBUKjV99hVawsksfaRqvapPQxPbMDxzb+5g5PefeWe/s2FttZ9Z/qpwf9jy/+e553XvOXcYKFmn1zh++c+r13Xezoou05ugIcJk48fkiY3tf1BB38vx5/u+nSjGxr+9Fxq/vvrf2ptU7fhQH+HugeNi3xED/2aqMglbgKM4WDf36OIxvZ+zaLc++8srBzX4mfSEOl/xF0ncfnA2y6557n/QNxrkDfhrKX4vjJ/vgUoCtfR/m5OwmVhWDk8UAXw+poPSIBhZJf4XdqumhIiglrofZo5Ar+tPsAZh175C7cPzrwC7psPQSHHeLXaollNL4PHBI+n3xlFvqUSPi6YIF5C+sEXpcEoeL7MGFsMGIyDGX1LdBuERbEBzteWfSFbhXm0GL5pEj3v2uiN8GbfmIAyRc2rMjqTRBXgm7wvbBoBzPi+1O46zOCC3LT9xlDHUk2KHFIu7VhvOb0y3xCghXLxZx1pRSootFnHVMe+KLRdwTHyjLS/yI22wLkTornlZE4qxaD7Rm4cYf3/j1hYiXB53ZMyn1ZSc2nDGlXfPTitTR5gj80LQ3q4nfCMefRxwN4wi8bzhrT12ssKLz82HHh86cpXtZLnE0g534jcHotKPgh7Y5Z0mbS8OyeRqPNCWceWKoxUacldiIfxIO16WcgJcbwaiNOON5zEK8C3qW6U6WpJW6v8NGHGcPG3EYLjecrKarU0qfjTjXeVbHSBzGysBJFNWlpJiNOKuzE4cLPkdT6cqkmROzxGleytE4wHQJRByAN2TAs8R9mp04zJRoTuK/ISHA037LitemcQT3ugIfzCF+OJe4U3BT5/+dOOpcizgDj80jPmAj7tSgwhUtxHHmMEI24k5dsTpNQZRLPK3YiDsNogoK/1yNQ9JO3Gn4U+LSLMTBCp4hDt3OElcphLdZiEet4HPEnaZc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" alt="Transjakarta" width="184" height="128"></header>
 <div class="garis" aria-hidden="true"></div>
-<main><div role="status"><h1 id="judul">Membuka link…</h1><p id="isi">Sebentar, Anda sedang diantar ke tujuannya.</p></div><form id="kunci" hidden><label for="sandi">Kata sandi</label><input id="sandi" type="password" maxlength="60" autocomplete="off"><button>Buka link</button></form><button id="ulang" type="button" hidden>Coba lagi</button></main>
-<noscript><p class="tanpa">Halaman ini memerlukan JavaScript.</p></noscript>
+<main>
+<div class="papan">
+<p class="nama" id="nama" hidden></p>
+<div role="status"><h1 id="judul">Membuka link</h1><p id="isi">Sebentar, Anda sedang diantar ke tujuannya.</p></div>
+<form id="kunci" novalidate hidden><label for="sandi">Kata sandi</label><div class="isian"><input id="sandi" type="password" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="ket"><button type="button" id="lihat" aria-pressed="false" aria-controls="sandi">Lihat</button></div><p id="ket" role="alert">Huruf besar dan kecil dibedakan.</p><button class="btn" id="kirim">Buka link</button></form>
+<button class="btn" id="ulang" type="button" hidden>Coba lagi</button><a class="btn" id="portal" href="/portal/" hidden>Ke portal</a>
+<noscript><p>Halaman ini memerlukan JavaScript.</p></noscript>
+</div>
+<svg class="kota" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#1B3769" d="M0 186V120h54V84h58v44h34V62h48v66h40V98h70v88h96V74h46v40h40V48h12l10-16 10 16h12v82h46V92h64v94h110V108h52V70h60v58h36V54h50v74h58V96h62v90h32V80h50v40h46V66h58v50h40V90h52v96z"/><g transform="translate(390)"><path fill="#C3D3EC" d="M120 84h420l16 10H104z"/><path fill="#3F5F95" d="M132 94h8v78h-8zM252 94h8v78h-8zM392 94h8v78h-8zM520 94h8v78h-8z"/><path fill="#28497F" d="M140 118h112v40H140zM400 118h120v40H400z"/><path fill="#7F9BC8" d="M104 170h452v16H104z"/><g fill="#C3D3EC"><circle cx="444" cy="149" r="5"/><path d="M438 170v-9a6 6 0 0 1 12 0v9z"/><circle cx="470" cy="148" r="5"/><path d="M464 170v-10a6 6 0 0 1 12 0v10z"/></g></g><path fill="#0B1B3A" d="M0 186h1440v14H0z"/><g class="bus"><svg x="604" y="108" width="192" height="79.500" viewBox="0 0 128 53"><rect x="30" y="1" width="46" height="6" rx="2" fill="#9FB6D8"/><path d="M8 5h106c6 0 9 3 10 8l3 17v11a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V11a6 6 0 0 1 6-6z" fill="#fff"/><path d="M2 31h125v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#2A66C8"/><path d="M2 28h124.700l.3 3H2z" fill="#9FC3EA"/><g fill="#0B1B3A"><rect x="7" y="11" width="15" height="13" rx="2"/><rect x="25" y="11" width="15" height="13" rx="2"/><rect x="65" y="11" width="15" height="13" rx="2"/><rect x="83" y="11" width="15" height="13" rx="2"/><path d="M112 10h4c3 0 4 2 5 5l2 11h-11z"/></g><rect x="43" y="10" width="19" height="31" rx="1.500" fill="#DCE7F6"/><path d="M52.500 10v31" stroke="#2A66C8" stroke-width="1.500"/><rect x="101" y="11" width="8" height="30" rx="1.500" fill="#DCE7F6"/><rect x="121" y="33" width="5" height="4" rx="1.500" fill="#FFF3C4"/><g fill="#0B1B3A" stroke="#C3D3EC" stroke-width="2.500"><circle cx="24" cy="44" r="7"/><circle cx="91" cy="44" r="7"/></g></svg></g></svg>
+</main>
 <script>(() => {
-  const $ = id => document.getElementById(id), tulis = (a, b, ulang) => { $("judul").textContent = a; $("isi").textContent = b; $("ulang").hidden = !ulang; $("kunci").hidden = true; };
+  const $ = id => document.getElementById(id);
+  /** Mengisi papan. Tanpa bagian tambahan, papan hanya berisi judul dan penjelasan. */
+  const tulis = (a, b, tampil) => { clearTimeout(jam); document.body.classList.toggle("jalan", tampil === "jalan"); $("judul").textContent = a; $("isi").textContent = b; for (const k of ["kunci", "ulang", "portal"]) $(k).hidden = k !== tampil; };
   const KATA = {
-    TIDAK_ADA: ["Link ini tidak ditemukan", "Periksa lagi tulisannya, atau tanyakan ke orang yang mengirimnya."], BERAKHIR: ["Link ini sudah tidak berlaku", "Masa berlakunya habis. Minta link baru ke orang yang mengirimnya."],
+    TIDAK_ADA: ["Link ini tidak ditemukan", "Periksa lagi tulisannya, karena huruf besar dan kecil dibedakan. Kalau masih gagal, tanyakan ke orang yang mengirimnya."], BERAKHIR: ["Link ini sudah tidak berlaku", "Masa berlakunya habis. Minta link baru ke orang yang mengirimnya."],
     MATI: ["Link ini sedang dimatikan", "Hubungi orang yang mengirimnya."], HABIS: ["Link ini sudah tidak berlaku", "Batas jumlah bukanya sudah tercapai. Minta link baru ke orang yang mengirimnya."],
     SANDI_BATAS: ["Terlalu banyak kata sandi yang salah", "Tunggu 10 menit, lalu buka link ini lagi."]
   };
-  const bagian = location.pathname.split("/").filter(Boolean), a = navigator.userAgent, os = /iPhone|iPad|iPod/.test(a) ? "ios" : /Android/.test(a) ? "android" : "";
-  let nama = "";
-  try { nama = decodeURIComponent(bagian[1] || "").toLowerCase(); } catch {}
+  const KET = $("ket").textContent, bagian = location.pathname.split("/").filter(Boolean), a = navigator.userAgent, os = /iPhone|iPad|iPod/.test(a) ? "ios" : /Android/.test(a) ? "android" : "";
+  let nama = "", jam;
+  try { nama = decodeURIComponent(bagian[1] || ""); } catch {}
+  const ket = (t, salah) => { $("ket").textContent = t; $("kunci").classList.toggle("salah", salah); $("sandi").setAttribute("aria-invalid", salah); };
+  const periksa = ya => { $("kirim").disabled = ya; $("kirim").textContent = ya ? "Memeriksa…" : "Buka link"; };
   async function buka(sandi) {
-    if (bagian[0] !== "s") return tulis("Halaman ini tidak ditemukan", "Periksa lagi alamatnya.");
-    if (bagian.length !== 2 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nama)) return tulis(...KATA.TIDAK_ADA);
-    tulis("Membuka link…", "Sebentar, Anda sedang diantar ke tujuannya.");
+    if (bagian[0] !== "s") return tulis("Halaman ini tidak ditemukan", "Periksa lagi alamatnya.", "portal");
+    if (bagian.length !== 2 || !/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(nama)) return tulis(...KATA.TIDAK_ADA);
+    $("nama").replaceChildren(location.host + "/s/", Object.assign(document.createElement("b"), { textContent: nama })); $("nama").hidden = false;
+    // Saat memeriksa kata sandi, papannya tetap di tempat.
+    if (sandi) periksa(true);
+    else { tulis("Membuka link", "Sebentar, Anda sedang diantar ke tujuannya.", "jalan"); jam = setTimeout(() => { $("isi").textContent = "Lebih lama dari biasanya. Masih dicoba."; }, 7000); }
     try {
       const r = await (await fetch("https://script.google.com/macros/s/AKfycbzhdnl6RSgkGXwS9oNb9uo9fLIe9AvlponHQ3v20BLgRaq78-ZpMLN7Dii-JM9StF1QMg/exec", { method: "POST", credentials: "omit", body: JSON.stringify({ buka: nama, os, qr: location.search === "?qr", ...sandi ? { sandi } : {} }) })).json();
-      if (r.galat === "SANDI" || r.galat === "SANDI_SALAH") { tulis("Link ini memakai kata sandi", r.galat === "SANDI" ? "Tanyakan kata sandinya ke orang yang mengirim link ini." : "Kata sandinya belum cocok. Coba lagi."); $("kunci").hidden = false; $("sandi").value = ""; $("sandi").focus(); return; }
+      if (r.galat === "SANDI" || r.galat === "SANDI_SALAH") {
+        if (!sandi) tulis("Link ini memakai kata sandi", "Tanyakan kata sandinya ke orang yang mengirim link ini.", "kunci");
+        periksa(false); ket(sandi ? "Kata sandinya belum cocok. Periksa huruf besar dan kecilnya." : KET, Boolean(sandi)); $("sandi").focus(); $("sandi").select(); return;
+      }
       if (KATA[r.galat]) return tulis(...KATA[r.galat]);
       if (new URL(r.u).protocol !== "https:") throw 0;
       location.replace(r.u);
-    } catch { tulis("Link belum bisa dibuka", "Periksa koneksi internet, lalu coba lagi.", true); }
+    } catch { if (sandi) { periksa(false); ket("Belum bisa diperiksa. Periksa koneksi internet, lalu coba lagi.", true); } else tulis("Link belum bisa dibuka", "Periksa koneksi internet, lalu coba lagi.", "ulang"); }
   }
-  $("ulang").addEventListener("click", () => buka()); $("kunci").addEventListener("submit", e => { e.preventDefault(); if ($("sandi").value) buka($("sandi").value); }); buka();
+  $("ulang").addEventListener("click", () => buka());
+  $("kunci").addEventListener("submit", e => { e.preventDefault(); const v = $("sandi").value; if (v && !$("kirim").disabled) buka(v); else $("sandi").focus(); });
+  $("sandi").addEventListener("input", () => ket(KET, false));
+  $("lihat").addEventListener("click", () => { const buka = $("sandi").type === "password"; $("sandi").type = buka ? "text" : "password"; $("lihat").textContent = buka ? "Tutup" : "Lihat"; $("lihat").setAttribute("aria-pressed", buka); });
+  buka();
 })();</script>
 </body>
 </html>
